@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSAP Snap On Scroll</title>
+    <!-- Modern Font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Premium Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Floating Command Palette (React Component Style) -->
+    <nav class="command-palette">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path
+                d="M10 18a7.95 7.95 0 004.34-1.26l5.25 5.25a1 1 0 001.42-1.42l-5.25-5.25A7.95 7.95 0 0018 10c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8zm0-14c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z" />
+        </svg>
+        <span>Search documentation...</span>
+        <span class="shortcut">⌘ K</span>
+    </nav>
+
+    <!-- Search Modal Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-modal">
+            <input type="text" id="searchInput" placeholder="Search resources or sections..." autocomplete="off">
+            <div class="search-results">
+                <div class="search-item">
+                    <span>🖼️ Snap On Scroll Setup</span>
+                    <span class="shortcut">↵</span>
+                </div>
+                <div class="search-item">
+                    <span>✨ Fluid Motion Configuration</span>
+                    <span class="shortcut">↵</span>
+                </div>
+                <div class="search-item">
+                    <span>🎨 View All Features</span>
+                    <span class="shortcut">↵</span>
+                </div>
+            </div>
+            <div class="search-footer">
+                <span><span class="key">↑</span><span class="key">↓</span> to navigate</span>
+                <span><span class="key">esc</span> to close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Scroll Container -->
+    <div class="container">
+
+        <!-- Enormous Text Mask Parallax Hero -->
+        <section class="hero-parallax">
+            <h1 class="massive-text-bg">SHALBIN</h1>
+            <h1 class="massive-text">SHALBIN</h1>
+        </section>
+
+        <!-- Panel 1 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Snap on Scroll</h1>
+                <p>A seamless, modern scrolling experience.</p>
+                <div class="feature-img-container">
+                    <img src="images/Image-5.png" class="feature-img" alt="Feature 1">
+                    <img src="images/Image-6.png" class="feature-img" alt="Feature 2">
+                    <img src="images/Image-7.png" class="feature-img" alt="Feature 3">
+                </div>
+            </div>
+            <!-- PASTE YOUR RESOURCE HERE (Image or Video) -->
+            <img src="images/Image-1.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 2 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Fluid Motion</h1>
+                <p>Powered by GSAP & ScrollTrigger.</p>
+                <div class="feature-img-container">
+                    <img src="images/Image-8.png" class="feature-img" alt="Feature 4">
+                    <img src="images/Image-9.png" class="feature-img" alt="Feature 5">
+                </div>
+            </div>
+            <!-- PASTE YOUR RESOURCE HERE -->
+            <img src="images/Image-2.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 3 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Next Level Design</h1>
+                <p>Captivate your audience with dynamic layouts.</p>
+            </div>
+            <!-- PASTE YOUR RESOURCE HERE -->
+            <img src="images/Image-3.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 4 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Your Vision</h1>
+                <p>Brought beautifully to life.</p>
+            </div>
+            <!-- PASTE YOUR RESOURCE HERE -->
+            <img src="images/Image-4.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 5 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Craftsmanship</h1>
+                <p>Attention to every detail.</p>
+            </div>
+            <img src="images/Image-5.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 6 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Innovation</h1>
+                <p>Pushing creative boundaries.</p>
+            </div>
+            <img src="images/Image-6.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 7 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Performance</h1>
+                <p>Optimized for perfection.</p>
+            </div>
+            <img src="images/Image-7.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 8 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Impact</h1>
+                <p>Creating lasting impressions.</p>
+            </div>
+            <img src="images/Image-8.png" alt="Background" class="bg-media">
+        </section>
+
+        <!-- Panel 9 -->
+        <section class="panel">
+            <div class="glass-card">
+                <h1>Experience</h1>
+                <p>A journey like no other.</p>
+            </div>
+            <img src="images/Image-9.png" alt="Background" class="bg-media">
+        </section>
+
+    </div>
+
+    <!-- GSAP Core & ScrollTrigger Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

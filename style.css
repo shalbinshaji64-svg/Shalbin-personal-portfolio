@@ -1,0 +1,405 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important;
+    /* Hide default cursor */
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    /* Base for REM units */
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    background-color: #0a0a0a;
+    /* Sleek dark mode background */
+    color: #ffffff;
+}
+
+/* Hide scrollbar for a cleaner premium look */
+::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+/* --- Premium Custom Cursor --- */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: white;
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    /* Hover animations handled in JS */
+}
+
+/* --- Massive Text Parallax Hero --- */
+.hero-parallax {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #050505;
+    /* Deep black contrast */
+    overflow: hidden;
+    /* Spotlight Variables Default */
+    --cursor-x: 50vw;
+    --cursor-y: 50vh;
+}
+
+.massive-text-bg {
+    position: absolute;
+    font-size: 25vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.05);
+    /* Faint background outline */
+    z-index: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+.massive-text {
+    position: absolute;
+    /* Stack over the background text */
+    font-size: 25vw;
+    /* Scales massively with viewport width */
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+
+    /* The magic standard CSS parallax */
+    background-image: url('images/Image-1.png');
+    /* The image inside the text */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Creates parallax natively */
+
+    /* Clipping the background exactly to the text shape */
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* Fallback */
+
+    /* Spotlight mask linked to JS cursor tracker */
+    -webkit-mask-image: radial-gradient(circle 350px at var(--cursor-x) var(--cursor-y), black 0%, transparent 100%);
+    mask-image: radial-gradient(circle 350px at var(--cursor-x) var(--cursor-y), black 0%, transparent 100%);
+    pointer-events: none;
+
+    /* Subtle drop shadow behind the masked text */
+    filter: drop-shadow(0px 30px 40px rgba(0, 0, 0, 0.7));
+    z-index: 2;
+}
+
+.container {
+    width: 100%;
+}
+
+.panel {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Full viewport height per section */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Background media styling (for user's images or videos) */
+.bg-media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.5);
+    /* Dimming for readability */
+    transition: transform 0.5s ease-out;
+}
+
+/* Optional hover scale effect if desired */
+.panel:hover .bg-media {
+    transform: scale(1.05);
+}
+
+/* Gradient overlay to blend sections together seamlessly as they scroll */
+.panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Fades perfectly into the body's #0a0a0a background at top & bottom */
+    background: linear-gradient(to bottom, #0a0a0a 0%, transparent 15%, transparent 85%, #0a0a0a 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Placeholder gradient background if no media is provided yet */
+.placeholder-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2b2b2b 100%);
+    z-index: 0;
+}
+
+/* Add different colors to placeholders so they stand out */
+.panel:nth-child(2) .placeholder-bg {
+    background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+}
+
+.panel:nth-child(3) .placeholder-bg {
+    background: linear-gradient(135deg, #114357 0%, #f29492 100%);
+}
+
+.panel:nth-child(4) .placeholder-bg {
+    background: linear-gradient(135deg, #4b1248 0%, #f0c27b 100%);
+}
+
+.glass-card {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    padding: clamp(20px, 5vw, 40px);
+    /* Elementor-style fluid spacing */
+
+    /* React-style glassmorphism */
+    background: rgba(20, 20, 20, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    /* Subtle inner glow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    /* Premium Elementor-style fluid typography */
+    font-weight: 800;
+    margin-bottom: clamp(10px, 2vh, 20px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Elegant subtitle styling */
+.glass-card p {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    /* Premium Elementor-style fluid typography */
+    font-weight: 300;
+    color: #a1a1aa;
+    /* Zinc-400 equivalent */
+    margin-bottom: clamp(15px, 3vh, 30px);
+    line-height: 1.5;
+}
+
+/* Embedded feature images inside the cards */
+.feature-img-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.feature-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-img:hover {
+    transform: translateY(-3px) scale(1.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    z-index: 10;
+}
+
+/* --- Command Palette Style --- */
+.command-palette {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 16px;
+
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    color: #e4e4e7;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.command-palette:hover {
+    background: rgba(30, 30, 30, 0.8);
+}
+
+.command-palette .shortcut {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: #a1a1aa;
+    font-family: monospace;
+}
+
+.command-palette svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    opacity: 0.7;
+}
+
+/* --- Search Modal Overlay --- */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 15vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.search-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.search-modal {
+    width: 90%;
+    max-width: 650px;
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transform: scale(0.95) translateY(-20px);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-overlay.active .search-modal {
+    transform: scale(1) translateY(0);
+}
+
+.search-modal input {
+    width: 100%;
+    padding: 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.2rem;
+    font-family: inherit;
+    outline: none;
+}
+
+.search-results {
+    padding: 10px;
+}
+
+.search-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    color: #a1a1aa;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.search-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+}
+
+.search-footer {
+    padding: 16px 24px;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 20px;
+    font-size: 0.8rem;
+    color: #71717a;
+}
+
+.search-footer .key {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+    color: #a1a1aa;
+}
