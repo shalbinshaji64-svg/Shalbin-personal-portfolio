@@ -4,141 +4,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shalbin | Web & IoT Builder</title>
-    <meta name="description" content="Shalbin from Kerala, India. Building websites and ESP32 IoT projects with Firebase.">
+    <title>Shalbin | Web &amp; IoT Builder</title>
+    <meta name="description" content="Shalbin, from Kerala, India. Websites that talk to hardware: ESP32, Firebase and JavaScript.">
     <meta property="og:title" content="Shalbin | Web & IoT Builder">
-    <meta property="og:description" content="Websites and ESP32 IoT projects, built to learn. Kerala, India.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <meta property="og:description" content="Websites that talk to hardware. Kerala, India.">
+    <meta name="theme-color" content="#04070b">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2216%22 fill=%22%2338e1ff%22/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="spot" aria-hidden="true"></div>
 
-    <!-- Section jump bar -->
-    <nav class="command-palette" aria-label="Jump to section">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M10 18a7.95 7.95 0 004.34-1.26l5.25 5.25a1 1 0 001.42-1.42l-5.25-5.25A7.95 7.95 0 0018 10c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8zm0-14c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z" />
-        </svg>
-        <span>Jump to section...</span>
-        <span class="shortcut">Ctrl K</span>
-    </nav>
+    <!-- Boot sequence -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <pre id="bootLog"></pre>
+        <span class="boot-skip">click to skip</span>
+    </div>
 
-    <div class="search-overlay" id="searchOverlay">
-        <div class="search-modal">
-            <input type="text" id="searchInput" placeholder="Type a section name..." autocomplete="off">
-            <div class="search-results">
-                <div class="search-item" data-target="home"><span>🏠 Home</span><span class="shortcut">↵</span></div>
-                <div class="search-item" data-target="about"><span>👋 About</span><span class="shortcut">↵</span></div>
-                <div class="search-item" data-target="skills"><span>🛠️ Skills</span><span class="shortcut">↵</span></div>
-                <div class="search-item" data-target="projects"><span>🚀 Projects</span><span class="shortcut">↵</span></div>
-                <div class="search-item" data-target="now"><span>🎯 Right now</span><span class="shortcut">↵</span></div>
-                <div class="search-item" data-target="contact"><span>📫 Contact</span><span class="shortcut">↵</span></div>
-            </div>
-            <div class="search-footer">
-                <span><span class="key">↵</span> to jump</span>
-                <span><span class="key">esc</span> to close</span>
-            </div>
+    <!-- Left rail -->
+    <aside class="rail" aria-label="Sections">
+        <div class="rail-title">INDEX</div>
+        <a href="#signal" data-s="signal"><i>01</i><span>Signal</span></a>
+        <a href="#profile" data-s="profile"><i>02</i><span>Profile</span></a>
+        <a href="#receipts" data-s="receipts"><i>03</i><span>Receipts</span></a>
+        <a href="#builds" data-s="builds"><i>04</i><span>Builds</span></a>
+        <a href="#log" data-s="log"><i>05</i><span>Log</span></a>
+        <a href="#contact" data-s="contact"><i>06</i><span>Contact</span></a>
+        <div class="rail-foot">
+            <span>KERALA · IST</span>
+            <b id="clock">--:--:--</b>
         </div>
-    </div>
+    </aside>
 
-    <div class="container">
+    <header class="top">
+        <a class="brand" href="#signal">SHALBIN<span>/</span>DEV</a>
+        <a class="top-cta" href="https://github.com/shalbinshaji64-svg" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
 
-        <!-- Hero -->
-        <section class="hero-parallax" id="home">
-            <h1 class="massive-text-bg">SHALBIN</h1>
-            <h1 class="massive-text">SHALBIN</h1>
-            <div class="hero-tag">
-                <p>Web + IoT builder · Kerala, India</p>
-                <span class="scroll-hint">Scroll ↓</span>
-            </div>
-        </section>
-
-        <!-- About -->
-        <section class="panel" id="about">
-            <div class="glass-card">
-                <span class="eyebrow">About</span>
-                <h1>Hi, I'm Shalbin</h1>
-                <p>I build websites and connect them to real hardware. ESP32 boards, sensors and Firebase are my playground. I learn by building real projects, and I'm aiming to become a skilled developer and engineer.</p>
-            </div>
-            <img src="images/Image-1.png" alt="" class="bg-media">
-        </section>
-
-        <!-- Skills -->
-        <section class="panel" id="skills">
-            <div class="glass-card">
-                <span class="eyebrow">Skills</span>
-                <h1>What I use</h1>
-                <p class="tag-label">Building with</p>
-                <div class="tags">
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Firebase</span><span>ESP32</span><span>Arduino IDE</span>
-                </div>
-                <p class="tag-label">Learning</p>
-                <div class="tags">
-                    <span>Python</span><span>Maths</span><span>Robotics</span><span>German</span>
+    <main>
+        <!-- 01 SIGNAL -->
+        <section class="sec hero" id="signal" data-sec="signal">
+            <div class="hero-copy">
+                <p class="mono kicker rv">SIGNAL · 9.99°N 76.58°E · KERALA, IN</p>
+                <h1 class="rv"><span>Shalbin</span></h1>
+                <p class="lead rv">Websites that talk to hardware.</p>
+                <p class="mono stack rv">ESP32 &nbsp;/&nbsp; Firebase &nbsp;/&nbsp; JavaScript</p>
+                <div class="cta rv">
+                    <a class="btn" href="#builds">See the builds ↓</a>
+                    <a class="btn ghost" href="#receipts">Check the receipts</a>
                 </div>
             </div>
-            <img src="images/Image-2.png" alt="" class="bg-media">
-        </section>
-
-        <!-- Projects -->
-        <section class="panel" id="projects">
-            <div class="glass-card wide">
-                <span class="eyebrow">Projects</span>
-                <h1>What I'm building</h1>
-                <div class="project-list">
-                    <div class="project">
-                        <div><strong>This portfolio</strong><small>HTML, CSS, JS, GSAP</small></div>
-                        <span class="status live">In progress</span>
-                    </div>
-                    <div class="project">
-                        <div><strong>ESP32 live dashboard</strong><small>Sensor data to a web page via Firebase</small></div>
-                        <span class="status">Planned</span>
-                    </div>
-                    <div class="project">
-                        <div><strong>AIDE fire-fighting rover</strong><small>ESP32 rover that detects fire and sprays water</small></div>
-                        <span class="status">Concept</span>
-                    </div>
-                </div>
-                <p class="note">Each project will get a live demo and code on GitHub.</p>
+            <div class="hero-meta mono rv">
+                <span>● LINK ESTABLISHED</span>
+                <span>KERALA → BERLIN</span>
             </div>
-            <img src="images/Image-3.png" alt="" class="bg-media">
         </section>
 
-        <!-- Now -->
-        <section class="panel" id="now">
-            <div class="glass-card">
-                <span class="eyebrow">Right now</span>
-                <h1>Focus</h1>
-                <ul class="now-list">
-                    <li>Polishing this portfolio</li>
-                    <li>Building new projects to publish</li>
-                    <li>Strengthening Maths and Python</li>
-                    <li>Learning German (A2 → B1)</li>
-                </ul>
+        <!-- 02 PROFILE -->
+        <section class="sec" id="profile" data-sec="profile">
+            <p class="mono label rv">02 / PROFILE</p>
+            <h2 class="statement rv">I build websites that talk to hardware, and I’m learning every layer by shipping real projects.</h2>
+            <div class="cols">
+                <p class="rv">Based in Kerala, India. I work with HTML, CSS and JavaScript on the web side, and ESP32 boards with the Arduino IDE on the hardware side. Firebase is the bridge between them.</p>
+                <p class="rv">The goal is simple: become a skilled developer and engineer. No shortcuts to look good, only things that actually work, each with proof next to it.</p>
             </div>
-            <img src="images/Image-4.png" alt="" class="bg-media">
         </section>
 
-        <!-- Contact -->
-        <section class="panel" id="contact">
-            <div class="glass-card">
-                <span class="eyebrow">Contact</span>
-                <h1>Let's connect</h1>
-                <p>Want to see my code or collaborate? Find me on GitHub.</p>
-                <a class="btn" href="https://github.com/shalbinshaji64-svg" target="_blank" rel="noopener">View my GitHub →</a>
+        <!-- 03 RECEIPTS -->
+        <section class="sec" id="receipts" data-sec="receipts">
+            <p class="mono label rv">03 / RECEIPTS</p>
+            <h2 class="h2 rv">Every claim has a receipt.</h2>
+            <p class="sub rv">What I say I can do, how far along it is, and where the proof lives.</p>
+            <div class="table rv">
+                <div class="row head mono"><span>SKILL</span><span>STATUS</span><span>EVIDENCE</span></div>
+                <div class="row"><span>HTML / CSS / JavaScript</span><span class="chip on">Building</span><span class="ev">This site, source on GitHub</span></div>
+                <div class="row"><span>Firebase</span><span class="chip">Learning</span><span class="ev">Learned the basics on a school project</span></div>
+                <div class="row"><span>ESP32 + Arduino IDE</span><span class="chip on">Building</span><span class="ev">AIDE rover concept, first public build coming</span></div>
+                <div class="row"><span>Python</span><span class="chip">Learning</span><span class="ev">Basics, practising</span></div>
+                <div class="row"><span>Maths</span><span class="chip">Learning</span><span class="ev">Core focus for Plus Two</span></div>
+                <div class="row"><span>German</span><span class="chip">Learning</span><span class="ev">A2, weekly class, aiming for B1</span></div>
             </div>
-            <img src="images/Image-5.png" alt="" class="bg-media">
         </section>
 
-    </div>
+        <!-- 04 BUILDS -->
+        <section class="sec" id="builds" data-sec="builds">
+            <p class="mono label rv">04 / BUILDS</p>
+            <h2 class="h2 rv">Exhibits.</h2>
+            <div class="exhibits">
+                <article class="ex rv">
+                    <div class="ex-top mono"><span>EX-01</span><span class="chip live">Live</span></div>
+                    <h3>This portfolio</h3>
+                    <p>Canvas globe, no template. Pure HTML, CSS and JavaScript.</p>
+                    <a class="ex-link mono" href="https://github.com/shalbinshaji64-svg/Shalbin-personal-portfolio" target="_blank" rel="noopener">Source ↗</a>
+                </article>
+                <article class="ex rv">
+                    <div class="ex-top mono"><span>EX-02</span><span class="chip">Concept</span></div>
+                    <h3>AIDE fire-fighting rover</h3>
+                    <p>A four-wheel ESP32 rover that detects fire and sprays water.</p>
+                    <small class="mono">RECEIPT: DEMO + CODE WHEN SHIPPED</small>
+                </article>
+            </div>
+        </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+        <!-- 05 LOG -->
+        <section class="sec" id="log" data-sec="log">
+            <p class="mono label rv">05 / LOG</p>
+            <h2 class="h2 rv">Right now.</h2>
+            <ol class="log">
+                <li class="rv"><b class="mono">NOW</b><span>Rebuilding this portfolio from scratch</span></li>
+                <li class="rv"><b class="mono">NOW</b><span>Building new projects to publish with live demos</span></li>
+                <li class="rv"><b class="mono">NOW</b><span>Strengthening Maths and Python</span></li>
+                <li class="rv"><b class="mono">NOW</b><span>German, A2 to B1</span></li>
+            </ol>
+        </section>
+
+        <!-- 06 CONTACT -->
+        <section class="sec contact" id="contact" data-sec="contact">
+            <p class="mono label rv">06 / CONTACT</p>
+            <h2 class="statement rv">The record is open. Check the code, then say hi.</h2>
+            <a class="btn big rv" href="https://github.com/shalbinshaji64-svg" target="_blank" rel="noopener">github.com/shalbinshaji64-svg ↗</a>
+            <footer class="mono rv">© 2026 SHALBIN · KERALA, INDIA</footer>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 
