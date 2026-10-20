@@ -4,8 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GSAP Snap On Scroll</title>
-    <!-- Modern Font: Outfit -->
+    <title>Shalbin | Web & IoT Builder</title>
+    <meta name="description" content="Shalbin from Kerala, India. Building websites and ESP32 IoT projects with Firebase.">
+    <meta property="og:title" content="Shalbin | Web & IoT Builder">
+    <meta property="og:description" content="Websites and ESP32 IoT projects, built to learn. Kerala, India.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
@@ -13,155 +16,129 @@
 </head>
 
 <body>
-    <!-- Premium Custom Cursor -->
     <div class="cursor-dot" data-cursor-dot></div>
     <div class="cursor-outline" data-cursor-outline></div>
 
-    <!-- Floating Command Palette (React Component Style) -->
-    <nav class="command-palette">
+    <!-- Section jump bar -->
+    <nav class="command-palette" aria-label="Jump to section">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path
-                d="M10 18a7.95 7.95 0 004.34-1.26l5.25 5.25a1 1 0 001.42-1.42l-5.25-5.25A7.95 7.95 0 0018 10c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8zm0-14c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z" />
+            <path d="M10 18a7.95 7.95 0 004.34-1.26l5.25 5.25a1 1 0 001.42-1.42l-5.25-5.25A7.95 7.95 0 0018 10c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8zm0-14c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6 2.69-6 6-6z" />
         </svg>
-        <span>Search documentation...</span>
-        <span class="shortcut">⌘ K</span>
+        <span>Jump to section...</span>
+        <span class="shortcut">Ctrl K</span>
     </nav>
 
-    <!-- Search Modal Overlay -->
     <div class="search-overlay" id="searchOverlay">
         <div class="search-modal">
-            <input type="text" id="searchInput" placeholder="Search resources or sections..." autocomplete="off">
+            <input type="text" id="searchInput" placeholder="Type a section name..." autocomplete="off">
             <div class="search-results">
-                <div class="search-item">
-                    <span>🖼️ Snap On Scroll Setup</span>
-                    <span class="shortcut">↵</span>
-                </div>
-                <div class="search-item">
-                    <span>✨ Fluid Motion Configuration</span>
-                    <span class="shortcut">↵</span>
-                </div>
-                <div class="search-item">
-                    <span>🎨 View All Features</span>
-                    <span class="shortcut">↵</span>
-                </div>
+                <div class="search-item" data-target="home"><span>🏠 Home</span><span class="shortcut">↵</span></div>
+                <div class="search-item" data-target="about"><span>👋 About</span><span class="shortcut">↵</span></div>
+                <div class="search-item" data-target="skills"><span>🛠️ Skills</span><span class="shortcut">↵</span></div>
+                <div class="search-item" data-target="projects"><span>🚀 Projects</span><span class="shortcut">↵</span></div>
+                <div class="search-item" data-target="now"><span>🎯 Right now</span><span class="shortcut">↵</span></div>
+                <div class="search-item" data-target="contact"><span>📫 Contact</span><span class="shortcut">↵</span></div>
             </div>
             <div class="search-footer">
-                <span><span class="key">↑</span><span class="key">↓</span> to navigate</span>
+                <span><span class="key">↵</span> to jump</span>
                 <span><span class="key">esc</span> to close</span>
             </div>
         </div>
     </div>
 
-    <!-- Main Scroll Container -->
     <div class="container">
 
-        <!-- Enormous Text Mask Parallax Hero -->
-        <section class="hero-parallax">
+        <!-- Hero -->
+        <section class="hero-parallax" id="home">
             <h1 class="massive-text-bg">SHALBIN</h1>
             <h1 class="massive-text">SHALBIN</h1>
+            <div class="hero-tag">
+                <p>Web + IoT builder · Kerala, India</p>
+                <span class="scroll-hint">Scroll ↓</span>
+            </div>
         </section>
 
-        <!-- Panel 1 -->
-        <section class="panel">
+        <!-- About -->
+        <section class="panel" id="about">
             <div class="glass-card">
-                <h1>Snap on Scroll</h1>
-                <p>A seamless, modern scrolling experience.</p>
-                <div class="feature-img-container">
-                    <img src="images/Image-5.png" class="feature-img" alt="Feature 1">
-                    <img src="images/Image-6.png" class="feature-img" alt="Feature 2">
-                    <img src="images/Image-7.png" class="feature-img" alt="Feature 3">
+                <span class="eyebrow">About</span>
+                <h1>Hi, I'm Shalbin</h1>
+                <p>I build websites and connect them to real hardware. ESP32 boards, sensors and Firebase are my playground. I learn by building real projects, and I'm aiming to become a skilled developer and engineer.</p>
+            </div>
+            <img src="images/Image-1.png" alt="" class="bg-media">
+        </section>
+
+        <!-- Skills -->
+        <section class="panel" id="skills">
+            <div class="glass-card">
+                <span class="eyebrow">Skills</span>
+                <h1>What I use</h1>
+                <p class="tag-label">Building with</p>
+                <div class="tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span><span>Firebase</span><span>ESP32</span><span>Arduino IDE</span>
+                </div>
+                <p class="tag-label">Learning</p>
+                <div class="tags">
+                    <span>Python</span><span>Maths</span><span>Robotics</span><span>German</span>
                 </div>
             </div>
-            <!-- PASTE YOUR RESOURCE HERE (Image or Video) -->
-            <img src="images/Image-1.png" alt="Background" class="bg-media">
+            <img src="images/Image-2.png" alt="" class="bg-media">
         </section>
 
-        <!-- Panel 2 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Fluid Motion</h1>
-                <p>Powered by GSAP & ScrollTrigger.</p>
-                <div class="feature-img-container">
-                    <img src="images/Image-8.png" class="feature-img" alt="Feature 4">
-                    <img src="images/Image-9.png" class="feature-img" alt="Feature 5">
+        <!-- Projects -->
+        <section class="panel" id="projects">
+            <div class="glass-card wide">
+                <span class="eyebrow">Projects</span>
+                <h1>What I'm building</h1>
+                <div class="project-list">
+                    <div class="project">
+                        <div><strong>This portfolio</strong><small>HTML, CSS, JS, GSAP</small></div>
+                        <span class="status live">In progress</span>
+                    </div>
+                    <div class="project">
+                        <div><strong>ESP32 live dashboard</strong><small>Sensor data to a web page via Firebase</small></div>
+                        <span class="status">Planned</span>
+                    </div>
+                    <div class="project">
+                        <div><strong>AIDE fire-fighting rover</strong><small>ESP32 rover that detects fire and sprays water</small></div>
+                        <span class="status">Concept</span>
+                    </div>
                 </div>
+                <p class="note">Each project will get a live demo and code on GitHub.</p>
             </div>
-            <!-- PASTE YOUR RESOURCE HERE -->
-            <img src="images/Image-2.png" alt="Background" class="bg-media">
+            <img src="images/Image-3.png" alt="" class="bg-media">
         </section>
 
-        <!-- Panel 3 -->
-        <section class="panel">
+        <!-- Now -->
+        <section class="panel" id="now">
             <div class="glass-card">
-                <h1>Next Level Design</h1>
-                <p>Captivate your audience with dynamic layouts.</p>
+                <span class="eyebrow">Right now</span>
+                <h1>Focus</h1>
+                <ul class="now-list">
+                    <li>Polishing this portfolio</li>
+                    <li>Building new projects to publish</li>
+                    <li>Strengthening Maths and Python</li>
+                    <li>Learning German (A2 → B1)</li>
+                </ul>
             </div>
-            <!-- PASTE YOUR RESOURCE HERE -->
-            <img src="images/Image-3.png" alt="Background" class="bg-media">
+            <img src="images/Image-4.png" alt="" class="bg-media">
         </section>
 
-        <!-- Panel 4 -->
-        <section class="panel">
+        <!-- Contact -->
+        <section class="panel" id="contact">
             <div class="glass-card">
-                <h1>Your Vision</h1>
-                <p>Brought beautifully to life.</p>
+                <span class="eyebrow">Contact</span>
+                <h1>Let's connect</h1>
+                <p>Want to see my code or collaborate? Find me on GitHub.</p>
+                <a class="btn" href="https://github.com/shalbinshaji64-svg" target="_blank" rel="noopener">View my GitHub →</a>
             </div>
-            <!-- PASTE YOUR RESOURCE HERE -->
-            <img src="images/Image-4.png" alt="Background" class="bg-media">
-        </section>
-
-        <!-- Panel 5 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Craftsmanship</h1>
-                <p>Attention to every detail.</p>
-            </div>
-            <img src="images/Image-5.png" alt="Background" class="bg-media">
-        </section>
-
-        <!-- Panel 6 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Innovation</h1>
-                <p>Pushing creative boundaries.</p>
-            </div>
-            <img src="images/Image-6.png" alt="Background" class="bg-media">
-        </section>
-
-        <!-- Panel 7 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Performance</h1>
-                <p>Optimized for perfection.</p>
-            </div>
-            <img src="images/Image-7.png" alt="Background" class="bg-media">
-        </section>
-
-        <!-- Panel 8 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Impact</h1>
-                <p>Creating lasting impressions.</p>
-            </div>
-            <img src="images/Image-8.png" alt="Background" class="bg-media">
-        </section>
-
-        <!-- Panel 9 -->
-        <section class="panel">
-            <div class="glass-card">
-                <h1>Experience</h1>
-                <p>A journey like no other.</p>
-            </div>
-            <img src="images/Image-9.png" alt="Background" class="bg-media">
+            <img src="images/Image-5.png" alt="" class="bg-media">
         </section>
 
     </div>
 
-    <!-- GSAP Core & ScrollTrigger Plugin -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Custom Script -->
     <script src="script.js"></script>
 </body>
 

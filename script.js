@@ -140,50 +140,27 @@ interactables.forEach(el => {
     });
 });
 
-// --- Smart Auto-Scroll Timer (Every 3 Seconds) ---
-let autoScrollTimer;
-const AUTO_SCROLL_DELAY = 3000; // 3 seconds
+// --- Section jump (search) logic ---
+const searchItems = Array.from(document.querySelectorAll('.search-item'));
 
-function startAutoScroll() {
-    clearTimeout(autoScrollTimer);
-
-    // Don't auto-scroll if the search menu is open
-    if (searchOverlay.classList.contains('active')) return;
-
-    autoScrollTimer = setTimeout(() => {
-        // Use GSAP's snap logic to find the exact next panel to avoid stopping halfway
-        const st = ScrollTrigger.getById("snap-trigger"); // We will add an ID to the ScrollTrigger
-        if (st) {
-            const currentProgress = st.progress;
-            // The step size for each panel
-            const snapStep = 1 / panels.length;
-
-            // Calculate the current step to avoid float drift
-            const currentStep = Math.round(currentProgress / snapStep);
-
-            // Calculate the next snap point
-            let nextProgress = (currentStep + 1) * snapStep;
-
-            // If we've reached the bottom, loop back to the top
-            if (currentStep >= panels.length || nextProgress > 1.01) {
-                nextProgress = 0;
-            }
-
-            // Convert progress back to EXACT pixel scroll position based on GSAP's engine
-            const targetY = st.start + (st.end - st.start) * nextProgress;
-
-            window.scrollTo({
-                top: targetY,
-                behavior: 'smooth'
-            });
-        }
-    }, AUTO_SCROLL_DELAY);
+function goTo(id) {
+    closeSearch();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
 }
 
-// Reset the timer whenever the user naturally scrolls, clicks, or moves the mouse aggressively
-window.addEventListener('scroll', startAutoScroll);
-window.addEventListener('mousedown', startAutoScroll);
-window.addEventListener('keydown', startAutoScroll);
+searchItems.forEach(item => item.addEventListener('click', () => goTo(item.dataset.target)));
 
-// Start the timer initially
-startAutoScroll();
+searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    searchItems.forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+});
+
+searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        const first = searchItems.find(item => item.style.display !== 'none');
+        if (first) goTo(first.dataset.target);
+    }
+});
